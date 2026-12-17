@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="双臂操作策略微调与真机部署demo展示">
+  <meta property="og:image" content="https://juicy712.github.io/robot-demo/poster.jpg">
+  <title>双臂操作策略微调与真机部署demo展示</title>
+  <style>
+    body {
+      margin: 0;
+      background: white;
+      color: #172133;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      text-align: center;
+    }
+    main {
+      width: min(94%, 1080px, max(600px, (100svh - 184px) * 1258 / 708));
+      margin: clamp(24px, 5svh, 68px) auto 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, min(4.25vw, 4.6svh), 40px);
+      line-height: 1.4;
+    }
+    h1 span { display: inline-block; margin-left: .22em; }
+    p { margin: 10px 0 26px; color: #52647b; font-size: clamp(15px, 2vw, 18px); }
+    i { font: italic 1.32em/1 Georgia, serif; color: #195ba4; }
+    sub { font: 500 .62em/1 Georgia, serif; vertical-align: -.2em; }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1258 / 708;
+      background: #10151e;
+      border-radius: 10px;
+    }
+    a { color: #195ba4; }
+    @media (max-width: 600px) {
+      main { width: 100%; margin-top: 8svh; }
+      h1 { padding: 0 10px; font-size: clamp(20px, 6vw, 26px); }
+      h1 span { display: block; margin: 0; }
+      video { border-radius: 0; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      main { width: 100%; margin: 0; }
+      header { display: none; }
+      video { max-height: 100svh; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>双臂操作策略微调与真机部署<span>demo展示</span></h1>
+      <p><i>π<sub>0.5</sub></i> · 睿尔曼 RM65 双臂平台</p>
+    </header>
+    <video controls muted playsinline loop preload="metadata" poster="poster.jpg"
+           width="1258" height="708" aria-label="双臂操作策略微调与真机部署demo展示"
+           src="demo.mp4">
+      <a href="demo.mp4">观看 MP4 视频</a>
+    </video>
+    <p id="fallback" hidden>若浏览器无法播放，请用支持 HEVC 的播放器打开。<a href="demo.mp4" download>下载原片（74.6 MB）</a></p>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    function showLink() {
+      video.pause();
+      document.getElementById('fallback').hidden = false;
+    }
+    video.addEventListener('error', showLink);
+    video.addEventListener('loadedmetadata', () => {
+      if (!video.videoWidth) showLink();
+    });
+    if (video.error || !video.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"')) {
+      showLink();
+    } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.autoplay = true;
+      video.play().catch(() => {});
+    }
+  </script>
+</body>
+</html>
